@@ -8,3 +8,4 @@
 *.pdf binary
 *.png binary
 *.svg text eol=lf
+matlab/*.m linguist-language=MATLAB
