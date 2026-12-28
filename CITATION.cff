@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: software
+title: "KITE: Signal-level multi-target track-before-detect for distributed passive radar"
+message: "Please cite this repository when using the KITE implementation, checkpoints or simulation data."
+authors:
+  - family-names: "刘"
+    given-names: "晅润"
+repository-code: "https://github.com/windy07/KITE"
+url: "https://github.com/windy07/KITE"
+keywords:
+  - passive radar
+  - track-before-detect
+  - multi-target tracking
+  - OFDM

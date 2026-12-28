@@ -1,0 +1,14 @@
+clear; S = tsp_style(); d = tsp_data('fig09_threshold');
+[fig, ax] = tsp_figure(S.w, 5.5);
+h = gobjects(1, 3);
+h(3) = plot(ax, d.xt, d.t44, '--', 'Color', S.c_theory, 'LineWidth', S.lw);
+plot(ax, d.xt, d.t42, '--', 'Color', S.c_theory, 'LineWidth', S.lw);
+h(1) = plot(ax, d.shift, d.d44, S.m_ours, 'Color', S.c_ours, 'LineWidth', S.lw, 'MarkerSize', 4, 'MarkerFaceColor', 'w', 'LineStyle', 'none');
+h(2) = plot(ax, d.shift, d.d42, S.m_bp,   'Color', S.c_bp,   'LineWidth', S.lw, 'MarkerSize', 4, 'MarkerFaceColor', 'w', 'LineStyle', 'none');
+tsp_errbar(ax, d.shift, d.lo44, d.hi44, S.c_ours);
+tsp_errbar(ax, d.shift, d.lo42, d.hi42, S.c_bp);
+set(ax, 'XLim', [-4 7], 'XTick', -3:3:6, 'YLim', [5 40], 'YTick', 5:5:40);
+tsp_labels(ax, '门限对数的增量', ' (nat)', '平均起始延迟', ' (帧)');
+names = {tsp_txt('仿真，', '−44 dB'), tsp_txt('仿真，', '−42 dB'), tsp_txt('理论斜率', ' 1/{\itD}_1')};
+tsp_legend(ax, h, names, 'northwest');
+tsp_export(fig, 'fig09_threshold');

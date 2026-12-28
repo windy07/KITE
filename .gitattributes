@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.csv -text whitespace=cr-at-eol
+*.json -text whitespace=cr-at-eol
+*.jsonl -text
+*.npz binary
+*.mat binary
+*.gz binary
+*.pdf binary
+*.png binary
+*.svg text eol=lf

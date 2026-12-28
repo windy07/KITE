@@ -1,0 +1,12 @@
+clear; S = tsp_style(); d = tsp_data('fig08_accum');
+[fig, ax] = tsp_figure();
+h = gobjects(1, 4);
+h(4) = plot(ax, [0 60], [0 0], '-', 'Color', [0.45 0.45 0.45], 'LineWidth', 0.8);
+h(3) = plot(ax, d.frame, d.theory, '--', 'Color', S.c_theory, 'LineWidth', S.lw);
+h(2) = plot(ax, d.frame, d.ideal,  '-',  'Color', S.c_bp,   'LineWidth', S.lw);
+h(1) = plot(ax, d.frame, d.ours,   '-',  'Color', S.c_ours, 'LineWidth', S.lw + 0.3);
+set(ax, 'XLim', [0 60], 'XTick', 0:10:60, 'YLim', [-30 70], 'YTick', -20:20:60);
+tsp_labels(ax, '目标出现后的帧数', '', '对数似然比与门限之差', ' (nat)');
+names = {tsp_txt('所提方法'), tsp_txt('理想积累（仿真）'), tsp_txt('理想积累（理论）'), tsp_txt('确认门限')};
+tsp_legend(ax, h, names, 'northwest');
+tsp_export(fig, 'fig08_accum');

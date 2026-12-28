@@ -1,0 +1,16 @@
+clear; S = tsp_style(); d = tsp_data('fig04_backtrack');
+[fig, ax] = tsp_figure();
+yl = [-36 30];
+h = gobjects(1, 4);
+h(4) = plot(ax, [d.t_search d.t_search], yl, ':', 'Color', 'k', 'LineWidth', 0.9);
+h(3) = plot(ax, [0 60], [0 0], '-', 'Color', [0.45 0.45 0.45], 'LineWidth', 0.8);
+h(2) = plot(ax, d.frame_win, d.llr_win, '--', 'Color', S.c_bp, 'LineWidth', S.lw);
+h(1) = plot(ax, d.frame_all, d.llr_all, '-', 'Color', S.c_ours, 'LineWidth', S.lw + 0.3);
+ka = find(d.frame_all == d.t_all, 1); kw = find(d.frame_win == d.t_win, 1);
+plot(ax, d.t_all, d.llr_all(ka), 'o', 'Color', S.c_ours, 'MarkerFaceColor', 'w', 'MarkerSize', S.ms, 'LineWidth', S.lw);
+plot(ax, d.t_win, d.llr_win(kw), 's', 'Color', S.c_bp, 'MarkerFaceColor', 'w', 'MarkerSize', S.ms, 'LineWidth', S.lw);
+set(ax, 'XLim', [0 60], 'XTick', 0:10:60, 'YLim', yl, 'YTick', -30:10:30);
+tsp_labels(ax, '目标出现后的帧数', '', '对数似然比与门限之差', ' (nat)');
+names = {tsp_txt('回溯到出现时刻'), tsp_txt('自提名窗起积累'), tsp_txt('确认门限'), tsp_txt('提名时刻')};
+tsp_legend(ax, h, names, 'southeast');
+tsp_export(fig, 'fig04_backtrack');

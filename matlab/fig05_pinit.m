@@ -1,0 +1,14 @@
+clear; S = tsp_style(); d = tsp_data('fig05_pinit');
+[fig, ax] = tsp_figure();
+h = gobjects(1, 6);
+h(6) = plot(ax, d.snr, d.plotdp, ['-' S.m_pdp], 'Color', S.c_pdp, 'LineWidth', S.lw, 'MarkerSize', S.ms, 'MarkerFaceColor', 'w');
+h(5) = plot(ax, d.snr, d.dpa4,   ['-' S.m_dp],  'Color', S.c_dp,  'LineWidth', S.lw, 'MarkerSize', S.ms);
+h(4) = plot(ax, d.snr, d.epf,    ['-' S.m_epf], 'Color', S.c_epf, 'LineWidth', S.lw, 'MarkerSize', S.ms, 'MarkerFaceColor', 'w');
+h(3) = plot(ax, d.snr, d.member, ['-' S.m_mb],  'Color', S.c_mb,  'LineWidth', S.lw, 'MarkerSize', S.ms, 'MarkerFaceColor', 'w');
+h(2) = plot(ax, d.snr, d.bp,     ['-' S.m_bp],  'Color', S.c_bp,  'LineWidth', S.lw, 'MarkerSize', S.ms, 'MarkerFaceColor', 'w');
+h(1) = plot(ax, d.snr, d.kite,   ['-' S.m_ours], 'Color', S.c_ours, 'LineWidth', S.lw, 'MarkerSize', S.ms, 'MarkerFaceColor', 'w');
+set(ax, 'XLim', [-45 -29], 'XTick', -44:2:-30, 'YLim', [-0.055 1.055], 'YTick', 0:0.2:1);
+tsp_labels(ax, '回波信噪比', ' (dB)', '航迹起始概率', '');
+names = {tsp_txt('所提方法'), tsp_txt('', 'BP-TBD'), tsp_txt('', 'MeMBer-TBD'), tsp_txt('', 'EPF-TBD'), tsp_txt('', 'DP-TBD'), tsp_txt('', 'Plot-DP')};
+tsp_legend(ax, h, names, 'southeast');
+tsp_export(fig, 'fig05_pinit');

@@ -1,0 +1,15 @@
+clear; S = tsp_style(); d = tsp_data('fig06_delay');
+[fig, ax] = tsp_figure();
+h = gobjects(1, 7);
+h(7) = plot(ax, d.snr, d.plotdp, ['-' S.m_pdp], 'Color', S.c_pdp, 'LineWidth', S.lw, 'MarkerSize', S.ms, 'MarkerFaceColor', 'w');
+h(6) = plot(ax, d.snr, d.dpa4,   ['-' S.m_dp],  'Color', S.c_dp,  'LineWidth', S.lw, 'MarkerSize', S.ms);
+h(5) = plot(ax, d.snr, d.epf,    ['-' S.m_epf], 'Color', S.c_epf, 'LineWidth', S.lw, 'MarkerSize', S.ms, 'MarkerFaceColor', 'w');
+h(4) = plot(ax, d.snr, d.member, ['-' S.m_mb],  'Color', S.c_mb,  'LineWidth', S.lw, 'MarkerSize', S.ms, 'MarkerFaceColor', 'w');
+h(3) = plot(ax, d.snr, d.bp,     ['-' S.m_bp],  'Color', S.c_bp,  'LineWidth', S.lw, 'MarkerSize', S.ms, 'MarkerFaceColor', 'w');
+h(2) = plot(ax, d.snr, d.ideal,  '--', 'Color', S.c_theory, 'LineWidth', S.lw);
+h(1) = plot(ax, d.snr, d.kite,   ['-' S.m_ours], 'Color', S.c_ours, 'LineWidth', S.lw, 'MarkerSize', S.ms, 'MarkerFaceColor', 'w');
+set(ax, 'XLim', [-43 -29], 'XTick', -42:2:-30, 'YLim', [-1.55 32], 'YTick', 0:5:30);
+tsp_labels(ax, '回波信噪比', ' (dB)', '平均起始延迟', ' (帧)');
+names = {tsp_txt('所提方法'), tsp_txt('理想积累'), tsp_txt('', 'BP-TBD'), tsp_txt('', 'MeMBer-TBD'), tsp_txt('', 'EPF-TBD'), tsp_txt('', 'DP-TBD'), tsp_txt('', 'Plot-DP')};
+tsp_legend(ax, h, names, 'northeast');
+tsp_export(fig, 'fig06_delay');
