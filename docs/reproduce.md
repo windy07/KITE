@@ -1,4 +1,4 @@
-[项目主页](../README.md) · [English](../README.en.md) · [数据与方法口径](../data/README.md)
+[中文首页](../README.md) · [English](../README.en.md) · [中文论文](../paper/KITE_zh.pdf) · [数据说明](../data/README.md)
 
 # 复现实验与绘图
 

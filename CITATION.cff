@@ -1,14 +1,24 @@
 cff-version: 1.2.0
 type: software
-title: "KITE: Signal-level multi-target track-before-detect for distributed passive radar"
-message: "Please cite this repository when using the KITE implementation, checkpoints or simulation data."
+title: "KITE · 分布式外辐射源雷达多目标检测前跟踪算法、训练权重与仿真数据"
+message: "使用本仓库的算法、模型或仿真数据时，请引用配套的中文研究稿，并注明所用代码版本。"
 authors:
   - family-names: "刘"
     given-names: "晅润"
+    affiliation: "西安电子科技大学"
 repository-code: "https://github.com/windy07/KITE"
 url: "https://github.com/windy07/KITE"
 keywords:
-  - passive radar
-  - track-before-detect
-  - multi-target tracking
-  - OFDM
+  - 外辐射源雷达
+  - 分布式雷达
+  - 检测前跟踪
+  - 多目标跟踪
+  - 历史观测回溯
+preferred-citation:
+  type: unpublished
+  title: "基于历史观测回溯积累的分布式外辐射源雷达多目标检测前跟踪方法"
+  authors:
+    - family-names: "刘"
+      given-names: "晅润"
+  year: 2026
+  url: "https://github.com/windy07/KITE/blob/main/paper/KITE_zh.pdf"

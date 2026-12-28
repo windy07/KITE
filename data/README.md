@@ -1,4 +1,4 @@
-[项目主页](../README.md) · [复现指南](../docs/reproduce.md) · [中文论文](../paper/KITE_zh.pdf)
+[中文首页](../README.md) · [English](../README.en.md) · [中文论文](../paper/KITE_zh.pdf) · [复现指南](../docs/reproduce.md)
 
 # 从论文图表找到原始读数
 
