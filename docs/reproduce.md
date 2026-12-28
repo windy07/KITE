@@ -42,10 +42,10 @@ print(meta["family"], meta["i"], truth.shape, reports.shape)
 
 ```bash
 python -m pip install -r requirements.txt
-python -B code/r14_run.py --plan small --only X8 --ids 800001:800002 --arms kite --workers 1 --out runs/demo/out
+python -B code/r14_run.py --plan small --only X8 --out runs/demo/out
 ```
 
-`--ids` 的上界不包含在内。运行同一命令时已有的逐场文件会被复用。改动权重或参数后，换用新的输出目录。
+默认运行两场。若只想运行第一场，可追加 `--ids 800001:800002`，上界不包含在内。运行同一命令时已有的逐场文件会被复用。改动权重或参数后，换用新的输出目录。
 
 下面三条命令依次对应查看计划、短计划试跑和正式计划。按机器可用内存和 CPU 自行调整进程数。正式计划有 62 个实验块、52,980 项任务和 1,858,800 个处理帧，完整运行需要大量计算时间和额外存储。试跑不用于论文统计。
 

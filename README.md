@@ -21,9 +21,9 @@
 
 | 问题 | 仿真结果 | 证据 |
 | --- | --- | --- |
-| 多弱的目标能在 30 帧内以 0.9 的概率起始？ | **−42.7 dB**，比五种对照中最佳值低 **3.4 dB** | [图 5 数据](matlab/data/fig05_pinit.json) |
-| 历史观测能把起始提前多久？ | −44 dB 的 200 场配对试验中，平均 **31.9 → 25.7 帧**，提前 6.2 帧，95% 置信区间为 5.2 至 7.3 帧 | [图 7 数据](matlab/data/fig07_history.json) |
-| 六个目标先后出现和消失时，集合误差有多大？ | 100 场、每场 60 帧，平均位置 GOSPA 为 **9.56 m**，最接近的对照为 40.30 m | [表 II 数据](data/summary_methods.csv) |
+| 30 帧内以 0.9 概率起始，所需信噪比是多少？ | **−42.7 dB**，比五种对照中最佳值低 **3.4 dB** | [图 5](matlab/data/fig05_pinit.json) |
+| 回溯能提前多久起始？ | −44 dB 的 200 场配对试验中，平均 **31.9 → 25.7 帧**，提前 6.2 帧，95% 置信区间为 5.2 至 7.3 帧 | [图 7](matlab/data/fig07_history.json) |
+| 六目标生灭场景的集合误差有多大？ | 100 场、每场 60 帧，平均位置 GOSPA 为 **9.56 m**，最接近的对照为 40.30 m | [表 II](data/summary_methods.csv) |
 
 <table>
   <tr>
@@ -48,22 +48,24 @@ cd KITE
 python analysis/overview.py
 ```
 
-使用 **Python 3.11** 在 CPU 上运行一场 8 帧双目标交会。权重已经随仓库提供，首次运行需要等待 Numba 编译。
+用 **Python 3.11** 在 CPU 上运行两场 8 帧双目标交会。权重已经随仓库提供，首次运行需要等待 Numba 编译。
 
 ```bash
 python -m pip install -r requirements.txt
-python -B code/r14_run.py --plan small --only X8 --ids 800001:800002 --arms kite --workers 1 --out runs/demo/out
+python -B code/r14_run.py --plan small --only X8 --out runs/demo/out
 ```
 
-结果写入 `runs/demo/out/X8/cross8_30_800001_kite.npz`。如需先看现成输出，可打开[六目标样例](data/examples/dense_0_00051_kite.npz)或[漏检样例](data/examples/straight_44_00093_kite.npz)。[读取样例、重新训练和完整实验 →](docs/reproduce.md)
+结果写入 `runs/demo/out/X8/`。也可直接查看[六目标样例](data/examples/dense_0_00051_kite.npz)和[漏检样例](data/examples/straight_44_00093_kite.npz)。
+
+[如何读取样例、重新训练和复现完整实验 →](docs/reproduce.md)
 
 ## 方法与实现
 
-| 环节 | 作用 | 源码 |
-| --- | --- | --- |
-| 搜索 | 在 1、2、4、8 帧的观测上对齐运动，融合 2 个外辐射源与 4 个接收站的 8 条链路，提名候选航迹 | [编码器](code/kite_encoder.py) |
-| 回溯 | 沿候选航迹重读保存的复数观测，利用读取前的状态确定混合似然比参数 | [解码器](code/kite_decoder.py) |
-| 确认与延续 | 按预设先验和统计门限确认航迹，扣除已解释回波，修正邻近目标可利用的剩余能量份额 | [跟踪器](code/kite_tracker.py) |
+| 核心模块 | 如何处理观测 |
+| --- | --- |
+| [编码器](code/kite_encoder.py) | 用 1、2、4、8 帧的观测对齐运动，融合 2 个外辐射源与 4 个接收站的 8 条链路，提名候选航迹。 |
+| [解码器](code/kite_decoder.py) | 沿候选航迹回读复数观测，用每次读取前的状态确定混合似然比参数。 |
+| [跟踪器](code/kite_tracker.py) | 按预设先验和统计门限确认航迹，扣除已解释回波，修正邻近目标可利用的剩余能量份额。 |
 
 <details>
 <summary><strong>展开图 3　528 个参数如何参与证据积累</strong></summary>

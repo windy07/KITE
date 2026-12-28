@@ -48,14 +48,14 @@ cd KITE
 python analysis/overview.py
 ```
 
-To run one eight-frame crossing on a CPU, use **Python 3.11** and the included weights. The first run includes Numba compilation.
+To run two eight-frame crossings on a CPU, use **Python 3.11** and the included weights. The first run includes Numba compilation.
 
 ```bash
 python -m pip install -r requirements.txt
-python -B code/r14_run.py --plan small --only X8 --ids 800001:800002 --arms kite --workers 1 --out runs/demo/out
+python -B code/r14_run.py --plan small --only X8 --out runs/demo/out
 ```
 
-Open `runs/demo/out/X8/cross8_30_800001_kite.npz` with `numpy.load(..., allow_pickle=False)`. The main arrays are `truth` with dimensions (frames, targets, 4) and `reports` with columns (frame, label, x, y, vx, vy, score). [Example records](data/examples/) include a target missed throughout a 60-frame sequence.
+Open the first result, `runs/demo/out/X8/cross8_30_800001_kite.npz`, with `numpy.load(..., allow_pickle=False)`. The main arrays are `truth` with dimensions (frames, targets, 4) and `reports` with columns (frame, label, x, y, vx, vy, score). [Example records](data/examples/) include a target missed throughout a 60-frame sequence.
 
 ## How the tracker works
 
