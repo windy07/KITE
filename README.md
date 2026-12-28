@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/header.png" width="100%" alt="KITE · 多目标检测前跟踪。两条航迹相交后各自延续。">
+  <img src="docs/assets/header-zh.png" width="100%" alt="KITE · 多目标检测前跟踪。两条航迹相交后各自延续。">
 </p>
 
 <p align="center">
